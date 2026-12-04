@@ -21,10 +21,10 @@ jobs:
         echo "::set-env name=RELEASE_BRANCH::${{ env.PREFIX_FOR_TEST }}release-v$MAJOR.$MINOR.x"
 
     - name: Checkout
-      uses: actions/checkout@v2
+      uses: actions/checkout@v2.8.0
 
     - name: Checkout Main
-      uses: actions/checkout@v2
+      uses: actions/checkout@v2.8.0
       with:
         ref: ${{ env.PREFIX_FOR_TEST }}main
         path: main
@@ -38,7 +38,7 @@ jobs:
 
     - name: Setup Release Branch (patch)
       if: env.RELEASE_TYPE == 'patch'
-      uses: actions/checkout@v2
+      uses: actions/checkout@v2.8.0
       with:
         ref: ${{ env.RELEASE_BRANCH }}
         path: release
@@ -62,7 +62,7 @@ jobs:
       # Publish Documentation
     # Swift caches (keys must match those defined in swift.yml)
     - name: Load gem cache
-      uses: actions/cache@v1
+      uses: actions/cache@v1.2.1
       with:
         path: release/.bundle
         key: gems-${{ hashFiles('Gemfile.lock') }}
@@ -79,7 +79,7 @@ jobs:
 
     # Docs dependencies
     - name: Set up Python
-      uses: actions/setup-python@v1
+      uses: actions/setup-python@v1.2.4
       with:
         python-version: '3.12.3'
 
